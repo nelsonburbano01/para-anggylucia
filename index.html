@@ -5,7 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Nuestro pequeño diciembre mágico</title>
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
 
 
     <style>
@@ -897,16 +899,153 @@
             font-weight: bold;
             cursor: pointer
         }
-
         /* Letras que cambian de color una por una */
-.card .letras { text-align: center; font-size: 1.25rem; font-weight: bold; line-height: 1.8 }
-.lc { animation: lcColor 4s linear infinite }
-@keyframes lcColor {
-    0%, 100% { color: #b3173a }
-    25% { color: #d9902b }
-    50% { color: #1f7a4d }
-    75% { color: #2b5fb3 }
-}
+        
+        .card .letras {
+            text-align: center;
+            font-size: 1.25rem;
+            font-weight: bold;
+            line-height: 1.8
+        }
+        
+        .lc {
+            animation: lcColor 4s linear infinite
+        }
+        
+        @keyframes lcColor {
+            0%,
+            100% {
+                color: #b3173a
+            }
+            25% {
+                color: #d9902b
+            }
+            50% {
+                color: #1f7a4d
+            }
+            75% {
+                color: #2b5fb3
+            }
+        }
+        /* Botones Sí / No */
+        
+        .sino {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin: 16px 0
+        }
+        
+        .sn-btn {
+            min-width: 110px;
+            padding: 12px 26px;
+            border-radius: 26px;
+            border: 2px solid #b8860b;
+            background: #ffd92e;
+            color: #4a0d1a;
+            font: inherit;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform .2s, box-shadow .3s, background .4s
+        }
+        
+        .sn-btn:hover:not(:disabled) {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 0 16px rgba(255, 217, 46, .9)
+        }
+        
+        .sn-btn.elegido {
+            background: #2fb344;
+            border-color: #1c7a2c;
+            color: #fff;
+            box-shadow: 0 0 18px rgba(47, 179, 68, .8);
+            cursor: default
+        }
+        
+        .sn-btn.descartado {
+            opacity: .45;
+            cursor: not-allowed
+        }
+        
+        .media video {
+            max-height: 60vh;
+            object-fit: contain;
+            background: #000
+        }
+        /* Texto con luz RGB navideña */
+        
+        .escena .rgb {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            line-height: 1.7;
+            margin-bottom: 6px;
+            animation: rgbNavidad 6s linear infinite
+        }
+        
+        @keyframes rgbNavidad {
+            0%,
+            100% {
+                color: #ff4d4d;
+                text-shadow: 0 0 6px #ff4d4d, 0 0 16px #ff1f1f, 0 0 30px #ff1f1f
+            }
+            25% {
+                color: #ffd966;
+                text-shadow: 0 0 6px #ffd966, 0 0 16px #ffb300, 0 0 30px #ffb300
+            }
+            50% {
+                color: #5dff9a;
+                text-shadow: 0 0 6px #5dff9a, 0 0 16px #12c45a, 0 0 30px #12c45a
+            }
+            75% {
+                color: #ffffff;
+                text-shadow: 0 0 6px #ffffff, 0 0 16px #ffe9a8, 0 0 30px #ffe9a8
+            }
+        }
+        
+        .escena .rgb-fin {
+            text-align: center;
+            font-size: 2rem;
+            margin-top: 12px
+        }
+        /* Botones de varias opciones (uno debajo de otro) */
+        
+        .sino.opciones {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 12px
+        }
+        
+        .sino.opciones .sn-btn {
+            width: 100%;
+            font-size: 1.05rem;
+            padding: 12px 16px;
+            line-height: 1.4
+        }
+        /* Pregunta con fuente especial */
+        
+        .card .pregunta {
+            font-family: 'Pacifico', 'Segoe Script', 'Brush Script MT', cursive;
+            font-size: 1.7rem;
+            text-align: center;
+            color: var(--vino);
+            margin: 16px 0 4px;
+            text-shadow: 0 0 12px rgba(217, 170, 75, .7)
+        }
+        /* Música de fondo de una tarjeta (solo un botón discreto) */
+        
+        .reproductor.mini {
+            justify-content: center;
+            background: none;
+            border: 0;
+            padding: 0;
+            margin: 10px 0
+        }
+        
+        .reproductor.mini .rep-info {
+            flex: none
+        }
     </style>
 </head>
 
@@ -962,10 +1101,10 @@
     </div>
     <script>
         /* =========================================================
-                                                                                                                                                                                                           CALENDARIO DE ADVIENTO - script.js
-                                                                                                                                                                                                           Secciones: 1) Ajustes  2) Sorpresas  3) Calendario
-                                                                                                                                                                                                                      4) Contador  5) Nieve  6) Confeti  7) Música
-                                                                                                                                                                                                           ========================================================= */
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           CALENDARIO DE ADVIENTO - script.js
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           Secciones: 1) Ajustes  2) Sorpresas  3) Calendario
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      4) Contador  5) Nieve  6) Confeti  7) Música
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ========================================================= */
         'use strict';
 
         /* ---------- 1) AJUSTES ---------- */
@@ -974,6 +1113,7 @@
         const FECHA_PRUEBA = new Date(new Date().getFullYear(), 11, 12, 10, 0, 0);
         const STORAGE_KEY = 'adviento-abiertas';
         const ANIO = 2026;
+        const MODO_EDICION = true; // true = todas las casillas se abren (solo para editar). Ponlo en false antes de subir a GitHub.
 
         const ahora = () => (MODO_PRUEBA ? FECHA_PRUEBA : new Date());
         const $ = (id) => document.getElementById(id);
@@ -993,8 +1133,8 @@
             return '<figure class="media"><video src="' + src + '" controls playsinline preload="metadata"' + (portada ? ' poster="' + portada + '"' : '') + '></video></figure>';
         }
 
-        function clip(src) { // mp4 corto que se repite solo y sin sonido (imagen "live", estilo GIF)
-            return '<figure class="media"><video src="' + src + '" autoplay loop muted playsinline></video></figure>';
+        function clip(src) {
+            return '<figure class="media"><video src="' + src + '" autoplay loop muted playsinline preload="auto"></video></figure>';
         }
 
         function youtube(id) { // video de YouTube en miniatura dentro de la tarjeta
@@ -1030,81 +1170,142 @@
             return '<div class="guirnalda"></div>';
         }
 
-        function disco(id, titulo, artista) { // canción de YouTube con disco girando y ecualizador
+        function disco(id, titulo, artista, auto, repetir) { // auto = arranca solo, repetir = vuelve a empezar al terminar
             let barras = '';
             for (let k = 0; k < 16; k++) barras += '<i></i>';
-            return '<div class="reproductor" data-yt="' + id + '"><div class="disco"><img src="https://img.youtube.com/vi/' + id + '/hqdefault.jpg" alt=""></div>' +
+            return '<div class="reproductor" data-yt="' + id + '"' + (auto ? ' data-auto="1"' : '') + (repetir ? ' data-loop="1"' : '') + '><div class="disco"><img src="https://img.youtube.com/vi/' + id + '/hqdefault.jpg" alt=""></div>' +
                 '<div class="rep-info"><div class="rep-titulo">' + titulo + '</div><div class="rep-artista">' + (artista || '') + '</div>' +
                 '<div class="eq">' + barras + '</div><button class="rep-btn" type="button">▶ Reproducir</button></div>' +
                 '<div class="rep-yt" style="position:fixed;left:-9999px;top:0;width:200px;height:200px"></div></div>';
         }
 
         function letrasColor(texto) { // cada letra cambia de color con un pequeño desfase
-    let i = 0;
-    return '<p class="letras">' + texto.split(' ').map((palabra) =>
-        '<span style="display:inline-block">' + [...palabra].map((c) =>
-            '<span class="lc" style="animation-delay:' + (i++ * 0.12).toFixed(2) + 's">' + c + '</span>'
-        ).join('') + '</span>'
-    ).join(' ') + '</p>';
-}
+            let i = 0;
+            return '<p class="letras">' + texto.split(' ').map((palabra) =>
+                '<span style="display:inline-block">' + [...palabra].map((c) =>
+                    '<span class="lc" style="animation-delay:' + (i++ * 0.12).toFixed(2) + 's">' + c + '</span>'
+                ).join('') + '</span>'
+            ).join(' ') + '</p>';
+        }
+
+        function botonesSiNo(id) { // id = nombre único de la pregunta, para recordar la respuesta
+            return '<div class="sino" data-id="' + id + '"><button type="button" class="sn-btn" data-v="si">Sí</button><button type="button" class="sn-btn" data-v="no">No</button></div>';
+        }
+
+        function poemaRGB(lineas) { // cada línea cambia de color con un pequeño desfase
+            return lineas.map((l, i) =>
+                '<p class="rgb" style="animation-delay:-' + (i * 0.9).toFixed(1) + 's">' + l + '</p>'
+            ).join('');
+        }
+
+        function botonesOpciones(id, lista) { // lista = ['opción 1', 'opción 2', ...]
+            return '<div class="sino opciones" data-id="' + id + '">' +
+                lista.map((t, i) => '<button type="button" class="sn-btn" data-v="' + (i + 1) + '">' + t + '</button>').join('') +
+                '</div>';
+        }
+
+        function musicaFondo(id) { // canción de YouTube que suena sola al abrir la tarjeta (sin disco)
+            return '<div class="reproductor mini" data-yt="' + id + '" data-auto="1"><div class="rep-info"><button class="rep-btn" type="button">▶ Reproducir</button></div>' +
+                '<div class="rep-yt" style="position:fixed;left:-9999px;top:0;width:200px;height:200px"></div></div>';
+        }
+
+        function videoAuto(id, repetir) { // video de YouTube que arranca solo al abrir la tarjeta
+            return '<div class="video-wrap" data-auto="1"><iframe src="https://www.youtube.com/embed/' + id +
+                '?autoplay=1&rel=0&playsinline=1' + (repetir ? '&loop=1&playlist=' + id : '') +
+                '" title="Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+        }
 
         const S = [{
-    i: '🎄',
-    t: 'Bienvenida a diciembre',
-    h: '<p class="big">Hoy se enciende la primera luz.</p>' +
-        guirnalda() +
-        escena(
-            neon('Bienvenida a diciembre mi cosita bella') +
-            maquina('Cada día, una sorpresa...') +
-            led('✦ MAGIA PAZ Y AMOR ✦') +
-            '<p class="brillo">VAMOS A DAR EL RECORRIDO DE NUESTROS MOMENTOS Y HABRÁN SORPRESAS PARA TI MI PRINCESA :)</p>'
-        ) +
-        letrasColor('Diciembre llegó con olor a amor, el estar juntos y querernos más.')
-                }, {
+            i: '🎄',
+            t: 'Bienvenida a diciembre',
+            h: '<p class="big">Hoy se enciende la primera luz.</p>' +
+                guirnalda() +
+                escena(
+                    neon('Bienvenida a diciembre mi cosita bella') +
+                    maquina('Cada día, una sorpresa...') +
+                    led('✦ MAGIA PAZ Y AMOR ✦') +
+                    '<p class="brillo">VAMOS A DAR EL RECORRIDO DE NUESTROS MOMENTOS Y HABRÁN SORPRESAS PARA TI MI PRINCESA :)</p>'
+                ) +
+                letrasColor('Diciembre llegó con olor a amor, el estar juntos y querernos más.')
+        }, {
             i: '✨',
-            t: 'Una frase para empezar',
-            h: '<p class="big">“La magia no se espera: se enciende.”</p>' +
-                disco('LVpSSlmWP84', 'Amor', 'Emmanuel cortez') +
+            t: 'Una de mis canciones favoritas que siempre te dedicaré',
+            h: '<p class="big">“Reproduce la canción por favor 🥺”</p>' +
+                disco('LVpSSlmWP84', 'Amor', 'Emmanuel Cortes') +
                 enlaces([
                     ['Ver el video completo', 'https://www.youtube.com/watch?v=LVpSSlmWP84']
                 ])
 
         }, {
-            i: '🎬',
-            t: 'Película navideña',
-            h: '<p>Hoy toca manta y película. Te propongo <b>Elf</b> (para reír), <b>¿Qué pasó el día de Navidad?</b> (si prefieres algo clásico) o <b>Love Actually</b> (para suspirar).</p><p>Elige una, apaga la luz y deja solo las lucecitas.</p>'
+            i: '🫶',
+            t: 'Te quiero mucho mi corazón',
+            h: '<p>Y te quería decir que por favor me perdones por los momentos malos que te he hecho pasar, por los comportamientos inadecuados que he tenido contigo y por las cosas malas que te he dicho, por las veces que te he hecho llorar. Lo siento mucho por todo eso amor, te amooooo muchooo y te adoro, tú eres mi tesoro.....</p>' +
+                '<p class="big">¿Entonces me perdonas y podemos seguir conviviendo en paz y amor?</p>' +
+                botonesSiNo('perdon')
         }, {
-            i: '🎶',
-            t: 'Una canción de invierno',
-            h: '<p>Hoy escucha <b>“Blue Christmas”</b>, <b>“White Christmas”</b> o <b>“Have Yourself a Merry Little Christmas”</b>.</p><p>Hazlo con los ojos cerrados y piensa en alguien a quien quieres.</p>'
+            i: '📷',
+            t: 'Una foto de mi princesa😍😍',
+            h: clip('img/img1.mov') +
+                disco('VtgB6ItQGK4', 'Perfecta Y Divina', 'Torrenciado', true)
         }, {
             i: '💛',
-            t: 'Reto de amabilidad',
-            h: '<p><b>Misión de hoy:</b> haz algo amable por alguien sin que te lo pida.</p><ul><li>Deja una nota bonita.</li><li>Prepara algo rico para alguien.</li><li>Escribe un mensaje a quien hace tiempo no ves.</li></ul>'
+            t: 'Unas palabritas para ti🤗',
+            h: guirnalda() +
+                escena(
+                    poemaRGB([
+                        'Tu cabello tiene el color del fuego,',
+                        'pero es tu corazón el que más me quema.',
+                        'Porque entre todas las cosas bonitas que tienes,',
+                        'la más hermosa es la forma en que quieres.'
+                    ]) +
+                    '<p class="rgb-fin">❤️🍂</p>'
+                ) +
+                guirnalda()
         }, {
             i: '💌',
-            t: 'Carta sorpresa',
-            h: '<p>Querido tú:</p><p>Esta carta es para recordarte que eres más valioso de lo que crees. Gracias por estar, por los momentos pequeños y por tu forma de hacer más cálido cualquier lugar.</p><p>Con cariño, tu pequeño diciembre.</p>'
-        }, {
-            i: '📸',
-            t: 'Un recuerdo para guardar',
-            h: '<p>Busca una foto de un momento feliz de este año y guárdala en un álbum o imprímela.</p><p>Escríbele detrás la fecha y una frase: <i>“Aquí fui muy feliz”.</i></p>'
-        }, {
-            i: '☕',
-            t: 'Chocolate caliente',
-            h: '<ol><li>Calienta 2 tazas de leche con fuego bajo.</li><li>Añade 60 g de chocolate picado y revuelve hasta que se derrita.</li><li>Agrega 1 cdta de azúcar, una pizca de canela y una gota de vainilla.</li><li>Sirve con malvaviscos o crema batida.</li></ol>'
-        }, {
-            i: '🌟',
-            t: 'Frase motivadora',
-            h: '<p class="big">“Incluso la noche más larga termina con luz.”</p><p>Lo que hoy parece grande se vuelve pequeño paso a paso. Tú puedes con esto.</p>'
+            t: 'Esta fue la primera vez que salimos juntos amor 🤭',
+            h: clip('img/img2.mov') +
+                '<p class="big">¿Te acuerdas qué hicimos ese día? Responde:</p>' +
+                botonesOpciones('primera-salida', [
+                    'Fuimos a comer y luego fuimos para mi casa.',
+                    'Fuimos a comer y luego fuimos a cine.',
+                    'Fuimos solo a comer.'
+                ])
         }, {
             i: '🕯️',
-            t: 'Decora un rincón',
-            h: '<p><b>Reto:</b> elige un rincón de tu casa (una repisa, una ventana, un escritorio) y conviértelo en un rincón navideño.</p><p>Solo necesitas tres cosas: una luz, algo verde y algo rojo.</p>'
+            t: 'Día de las velitas',
+            h: '<p class="big">Hoy quiero pasar un poquito de mi tiempo contigo amor, quiero que prendamos una velita dedicada a nuestro amor 🥹</p>' +
+                '<p class="pregunta">¿Te gustaría?</p>' +
+                botonesSiNo('velita')
         }, {
-            i: '⛄',
-            t: 'Cuento breve',
-            h: '<p>Había una vez un muñeco de nieve que soñaba con conocer el calor. Cada noche miraba la ventana de una casa donde ardía una chimenea.</p><p>Una niña salió una mañana y le dejó una bufanda: “Para que lleves el calor contigo”. Desde entonces, el muñeco entendió que el calor no viene del fuego, sino de quien te cuida.</p>'
+            i: '😁',
+            t: '¿Te acuerdas de este día?',
+            h: clip('img/img3.mov') +
+                '<p class="big">JAJAJA<br>se me vomitó, se me cayó...</p>' +
+                musicaFondo('Tf4pSSN_P3w')
+        }, {
+            i: '❤️‍🔥',
+            t: 'Para ti con mis propias palabras:',
+            h: guirnalda() +
+                escena(
+                    poemaRGB([
+                        'Eres la persona más linda que he conocido, tú eres lo mejor que me ha pasado, te amo, te adoro, me encanta todo de ti.',
+                        'Me imagino tantas cosas y una vida contigo que ni imaginas, de verdad te amo, y lo poco que llevamos me ha hecho sentir demasiadas cosas.',
+                        'Perdona todo lo malo que he hecho, pero recuerda que a pesar de todo yo siempre estaré para ti y por ti.',
+                        'Mi bella niña, te amo 🥺🥺'
+                    ])
+                ) +
+                guirnalda()
+        }, {
+            i: '🎵',
+            t: 'Te la dedico amor:',
+            h: videoAuto('xQaNZZ4d9jo')
+        }, {
+            i: '💐',
+            t: 'Mira, aquí todavía no eras mi novia, pero lo ibas a ser🥰🥰',
+            h: clip('img/img4.mov') +
+                disco('qEFwBB-6hL8', 'Ya borracho', 'herencia de grandes', true, true)
+
         }, {
             i: '🙏',
             t: 'Cosas por agradecer',
@@ -1184,6 +1385,7 @@
         }
 
         function disponible(n) {
+            if (MODO_EDICION) return true;
             return diaActual() >= n;
         }
 
@@ -1286,9 +1488,36 @@
             $('mDay').textContent = 'Día ' + n + ' de diciembre';
             $('mTitle').textContent = titulo;
             $('mBody').innerHTML = html;
+            restaurarSiNo();
+
+            // Mostrar la ventana ANTES de iniciar videos y canciones
             $('modal').hidden = false;
             $('mClose').focus();
+
+            // Videos de la tarjeta (los .mov / .mp4 de la carpeta img)
+            $('mBody').querySelectorAll('video').forEach((v) => {
+                v.muted = true;
+                v.addEventListener('error', () => {
+                    console.warn('Video con error:', v.currentSrc, 'código', v.error && v.error.code);
+                    v.insertAdjacentHTML('afterend', '<p class="msg-lock">⚠ No se pudo cargar el video (código ' + (v.error ? v.error.code : '?') + ')</p>');
+                });
+                const p = v.play();
+                if (p && p.catch) p.catch(() => {
+                    v.controls = true;
+                }); // si el navegador bloquea el autoplay, muestra los controles
+            });
+
+            // Canción con disco o música de fondo que arranca sola
+            const auto = $('mBody').querySelector('.reproductor[data-auto] .rep-btn');
+            if (auto) auto.click();
+
+            // Si hay un video de YouTube automático, pausar la música de fondo de la página
+            if ($('mBody').querySelector('.video-wrap[data-auto]') && musicaOn && ytListo) {
+                yt.pauseVideo();
+                fondoPausado = true;
+            }
         }
+
 
         function cerrarModal() {
             detenerReproductor(true);
@@ -1555,7 +1784,10 @@
                         ev.target.playVideo();
                     },
                     onStateChange: (ev) => {
-                        if (ev.data === YT.PlayerState.PLAYING) {
+                        if (ev.data === YT.PlayerState.ENDED && rep.dataset.loop) { // repetir
+                            ev.target.seekTo(0);
+                            ev.target.playVideo();
+                        } else if (ev.data === YT.PlayerState.PLAYING) {
                             rep.classList.add('sonando');
                             btn.textContent = '⏸ Pausar';
                         } else if (ev.data === YT.PlayerState.PAUSED || ev.data === YT.PlayerState.ENDED) {
@@ -1571,11 +1803,52 @@
             });
         });
 
+        /* Botones Sí / No: la respuesta se elige una sola vez y queda guardada */
+        function aplicarSiNo(cont, v) {
+            cont.querySelectorAll('.sn-btn').forEach((b) => {
+                b.disabled = true;
+                b.classList.add(b.dataset.v === v ? 'elegido' : 'descartado');
+            });
+        }
+
+        function restaurarSiNo() { // se llama cada vez que se abre una tarjeta
+            if (MODO_EDICION) return;
+            document.querySelectorAll('#mBody .sino').forEach((c) => {
+                let v = null;
+                try {
+                    v = localStorage.getItem('adviento-sino-' + c.dataset.id);
+                } catch (e) {}
+                if (v) aplicarSiNo(c, v);
+            });
+        }
+
+        $('mBody').addEventListener('click', (e) => {
+            const b = e.target.closest('.sn-btn');
+            if (!b || b.disabled) return;
+            const c = b.closest('.sino');
+            aplicarSiNo(c, b.dataset.v);
+            if (!MODO_EDICION) {
+                try {
+                    localStorage.setItem('adviento-sino-' + c.dataset.id, b.dataset.v);
+                } catch (err) {}
+            }
+            const r = b.getBoundingClientRect();
+            chispas(r.left + r.width / 2, r.top + r.height / 2, 60);
+        });
+
         /* ---------- INICIO ---------- */
         crearPuertas();
         tick();
         $('previewNote').hidden = !MODO_PRUEBA;
     </script>
 </body>
+
+</html>
+
+</html>
+
+</html>
+
+</html>
 
 </html>
