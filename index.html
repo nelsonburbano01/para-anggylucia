@@ -897,6 +897,16 @@
             font-weight: bold;
             cursor: pointer
         }
+
+        /* Letras que cambian de color una por una */
+.card .letras { text-align: center; font-size: 1.25rem; font-weight: bold; line-height: 1.8 }
+.lc { animation: lcColor 4s linear infinite }
+@keyframes lcColor {
+    0%, 100% { color: #b3173a }
+    25% { color: #d9902b }
+    50% { color: #1f7a4d }
+    75% { color: #2b5fb3 }
+}
     </style>
 </head>
 
@@ -1029,19 +1039,28 @@
                 '<div class="rep-yt" style="position:fixed;left:-9999px;top:0;width:200px;height:200px"></div></div>';
         }
 
-        const S = [{
-            i: '🎄',
-            t: 'Bienvenido, diciembre',
+        function letrasColor(texto) { // cada letra cambia de color con un pequeño desfase
+    let i = 0;
+    return '<p class="letras">' + texto.split(' ').map((palabra) =>
+        '<span style="display:inline-block">' + [...palabra].map((c) =>
+            '<span class="lc" style="animation-delay:' + (i++ * 0.12).toFixed(2) + 's">' + c + '</span>'
+        ).join('') + '</span>'
+    ).join(' ') + '</p>';
+}
 
-            h: '<p class="big">Hoy se enciende la primera luz.</p>' +
-                guirnalda() +
-                escena(
-                    neon('Bienvenido, diciembre') +
-                    maquina('Cada día, una sorpresa...') +
-                    led('✦ MAGIA ✦')
-                ) +
-                '<p>Diciembre llegó con olor a canela, mantas suaves y ganas de querernos más.</p>'
-        }, {
+        const S = [{
+    i: '🎄',
+    t: 'Bienvenida a diciembre',
+    h: '<p class="big">Hoy se enciende la primera luz.</p>' +
+        guirnalda() +
+        escena(
+            neon('Bienvenida a diciembre mi cosita bella') +
+            maquina('Cada día, una sorpresa...') +
+            led('✦ MAGIA PAZ Y AMOR ✦') +
+            '<p class="brillo">VAMOS A DAR EL RECORRIDO DE NUESTROS MOMENTOS Y HABRÁN SORPRESAS PARA TI MI PRINCESA :)</p>'
+        ) +
+        letrasColor('Diciembre llegó con olor a amor, el estar juntos y querernos más.')
+                }, {
             i: '✨',
             t: 'Una frase para empezar',
             h: '<p class="big">“La magia no se espera: se enciende.”</p>' +
