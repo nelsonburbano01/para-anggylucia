@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Nuestro pequeño diciembre mágico</title>
+
+
+
+    <style>
+        /* ===== VARIABLES DE COLOR (cámbialas aquí) ===== */
+        
+         :root {
+            --vino: #6b1426;
+            --vino2: #4a0d1a;
+            --pino: #1f4a35;
+            --pino2: #133425;
+            --crema: #f6ecd6;
+            --oro: #d9aa4b;
+            --oro2: #f3d98a;
+            --nieve: #fffdf8;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+        
+        html {
+            scroll-behavior: smooth
+        }
+        
+        body {
+            min-height: 100vh;
+            color: var(--crema);
+            font-family: 'Georgia', 'Palatino Linotype', serif;
+            line-height: 1.6;
+            /* Fondo: habitación cálida con luz de velas */
+            background: radial-gradient(ellipse at 20% 0%, rgba(243, 217, 138, .22), transparent 45%), radial-gradient(ellipse at 85% 10%, rgba(217, 170, 75, .15), transparent 40%), radial-gradient(ellipse at 50% 100%, rgba(107, 20, 38, .6), transparent 60%), linear-gradient(180deg, #2a0a14, #1a2a20 70%, #12241b);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+        
+        #snow,
+        #fx {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none
+        }
+        
+        #snow {
+            z-index: 1
+        }
+        
+        #fx {
+            z-index: 60
+        }
+        /* Luces navideñas */
+        
+        .lights {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 26px;
+            z-index: 5;
+            pointer-events: none;
+            background: radial-gradient(circle, #ff5a5a 0 5px, transparent 6px) 0 8px/60px 26px repeat-x, radial-gradient(circle, var(--oro2) 0 5px, transparent 6px) 15px 12px/60px 26px repeat-x, radial-gradient(circle, #7fe0a0 0 5px, transparent 6px) 30px 8px/60px 26px repeat-x, radial-gradient(circle, #fff 0 5px, transparent 6px) 45px 12px/60px 26px repeat-x;
+            filter: drop-shadow(0 0 5px rgba(255, 230, 150, .9));
+            animation: twinkle 2.6s ease-in-out infinite alternate
+        }
+        
+        @keyframes twinkle {
+            from {
+                opacity: .55
+            }
+            to {
+                opacity: 1
+            }
+        }
+        /* Controles */
+        
+        .controls {
+            position: fixed;
+            top: 36px;
+            right: 12px;
+            z-index: 20;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: flex-end
+        }
+        
+        .controls button {
+            background: rgba(74, 13, 26, .85);
+            color: var(--oro2);
+            border: 1px solid var(--oro);
+            border-radius: 20px;
+            padding: 8px 14px;
+            font: inherit;
+            font-size: .85rem;
+            cursor: pointer;
+            transition: .3s;
+            backdrop-filter: blur(4px)
+        }
+        
+        .controls button:hover {
+            background: var(--vino);
+            box-shadow: 0 0 14px rgba(243, 217, 138, .5)
+        }
+        
+        .controls button:focus-visible,
+        .close:focus-visible,
+        .door:focus-visible {
+            outline: 2px solid var(--oro2);
+            outline-offset: 3px
+        }
+        
+        main {
+            position: relative;
+            z-index: 10;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 90px 16px 60px
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 34px
+        }
+        
+        .deco {
+            font-size: 1.8rem;
+            letter-spacing: .4rem;
+            margin-bottom: 6px;
+            filter: drop-shadow(0 0 8px rgba(243, 217, 138, .6))
+        }
+        
+        h1 {
+            font-family: 'Brush Script MT', 'Segoe Script', 'Lucida Handwriting', cursive;
+            font-weight: 400;
+            font-size: clamp(2.3rem, 8vw, 4.4rem);
+            line-height: 1.1;
+            color: var(--oro2);
+            text-shadow: 0 0 22px rgba(243, 217, 138, .55), 0 3px 0 var(--vino2)
+        }
+        
+        .sub {
+            font-style: italic;
+            font-size: clamp(1rem, 3vw, 1.25rem);
+            margin: 10px auto 22px;
+            max-width: 34ch
+        }
+        
+        .countdown {
+            display: flex;
+            gap: 10px;
+            justify-content: center
+        }
+        
+        .countdown div {
+            background: linear-gradient(160deg, var(--vino), var(--vino2));
+            border: 1px solid var(--oro);
+            border-radius: 14px;
+            padding: 10px 6px;
+            min-width: 70px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, .4), inset 0 0 12px rgba(243, 217, 138, .15)
+        }
+        
+        .countdown b {
+            display: block;
+            font-size: clamp(1.4rem, 6vw, 2.1rem);
+            color: var(--nieve)
+        }
+        
+        .countdown span {
+            font-size: .75rem;
+            color: var(--oro2)
+        }
+        
+        .xmas-msg {
+            margin-top: 16px;
+            font-size: 1.4rem;
+            color: var(--oro2);
+            animation: pulse 2s infinite
+        }
+        
+        @keyframes pulse {
+            50% {
+                transform: scale(1.04);
+                text-shadow: 0 0 18px var(--oro2)
+            }
+        }
+        
+        .progress-wrap {
+            max-width: 360px;
+            margin: 22px auto 0
+        }
+        
+        .progress {
+            height: 12px;
+            border-radius: 8px;
+            background: rgba(255, 253, 248, .15);
+            border: 1px solid var(--oro);
+            overflow: hidden
+        }
+        
+        .progress i {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, var(--oro), var(--oro2));
+            transition: width .8s
+        }
+        
+        .progress-wrap small {
+            color: var(--oro2)
+        }
+        /* ===== CUADRÍCULA Y PUERTAS ===== */
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px
+        }
+        
+        @media(min-width:560px) {
+            .grid {
+                grid-template-columns: repeat(6, 1fr);
+                gap: 16px
+            }
+        }
+        
+        .door {
+            position: relative;
+            aspect-ratio: 1;
+            perspective: 700px;
+            border: 0;
+            background: none;
+            cursor: pointer;
+            font: inherit;
+            color: inherit
+        }
+        
+        .door .face {
+            position: absolute;
+            inset: 0;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--oro);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, .45);
+            transform-origin: left center;
+            transition: transform .7s cubic-bezier(.4, .1, .2, 1), box-shadow .3s;
+            overflow: hidden
+        }
+        
+        .door .inside {
+            position: absolute;
+            inset: 0;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.6rem, 6vw, 2.4rem);
+            background: radial-gradient(circle, var(--oro2), #8a5a14);
+            box-shadow: inset 0 0 14px rgba(0, 0, 0, .5)
+        }
+        
+        .door .face b {
+            font-size: clamp(1.2rem, 5vw, 1.9rem);
+            color: var(--nieve);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, .6);
+            position: relative;
+            z-index: 2
+        }
+        
+        .door .face em {
+            font-style: normal;
+            font-size: clamp(.9rem, 3vw, 1.2rem);
+            position: relative;
+            z-index: 2
+        }
+        
+        .door:hover:not(.locked) .face {
+            box-shadow: 0 10px 24px rgba(243, 217, 138, .5)
+        }
+        
+        .door:hover:not(.locked) {
+            transform: translateY(-3px)
+        }
+        
+        .door {
+            transition: transform .3s
+        }
+        
+        .door.open .face {
+            transform: rotateY(-115deg)
+        }
+        
+        .door.locked .face {
+            filter: saturate(.7) brightness(.88)
+        }
+        
+        .door.shake {
+            animation: shake .45s
+        }
+        
+        @keyframes shake {
+            25% {
+                transform: translateX(-5px) rotate(-2deg)
+            }
+            75% {
+                transform: translateX(5px) rotate(2deg)
+            }
+        }
+        /* Diseños distintos por casilla (se asignan con la clase t0..t5) */
+        
+        .t0 .face {
+            background: repeating-linear-gradient(90deg, transparent 0 46%, var(--oro) 46% 54%, transparent 54%), linear-gradient(160deg, #8c1b33, var(--vino2))
+        }
+        /* regalo con cinta */
+        
+        .t1 .face {
+            background: repeating-linear-gradient(45deg, var(--pino) 0 10px, var(--pino2) 10px 20px)
+        }
+        /* cuadros pino */
+        
+        .t2 .face {
+            background: linear-gradient(135deg, var(--crema) 50%, #e8d6b0 50%);
+            color: var(--vino)
+        }
+        
+        .t2 .face b {
+            color: var(--vino);
+            text-shadow: none
+        }
+        /* sobre */
+        
+        .t3 .face {
+            background: repeating-linear-gradient(-45deg, var(--vino) 0 9px, var(--nieve) 9px 18px)
+        }
+        
+        .t3 .face b {
+            background: var(--vino);
+            padding: 0 8px;
+            border-radius: 8px
+        }
+        /* bastón */
+        
+        .t4 .face {
+            background: radial-gradient(circle at 30% 25%, #2d6b4c, var(--pino2));
+            border-radius: 50% 50% 12px 12px
+        }
+        /* adorno */
+        
+        .t5 .face {
+            background: linear-gradient(180deg, #27466b, #142540);
+        }
+        /* ventana noche */
+        
+        .t5 .face::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, #fff 0 1px, transparent 2px) 0 0/16px 16px;
+            opacity: .5
+        }
+        
+        .door.today::after {
+            content: "";
+            position: absolute;
+            inset: -5px;
+            border-radius: 16px;
+            border: 2px dashed var(--oro2);
+            animation: pulse 2s infinite
+        }
+        /* ===== VENTANA EMERGENTE (tarjeta premium) ===== */
+        
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(10, 3, 6, .75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            backdrop-filter: blur(3px)
+        }
+        
+        .modal[hidden] {
+            display: none
+        }
+        
+        .card {
+            position: relative;
+            width: min(520px, 100%);
+            max-height: 88vh;
+            overflow: auto;
+            text-align: center;
+            padding: 34px 24px 28px;
+            border-radius: 18px;
+            color: #3a1a1f;
+            background: radial-gradient(circle at 50% 0, #fffdf8, var(--crema));
+            border: 3px double var(--oro);
+            box-shadow: 0 0 0 6px var(--vino), 0 0 40px rgba(243, 217, 138, .6), 0 20px 50px rgba(0, 0, 0, .6);
+            animation: pop .55s cubic-bezier(.2, 1.3, .4, 1)
+        }
+        
+        @keyframes pop {
+            from {
+                transform: scale(.6) rotate(-3deg);
+                opacity: 0
+            }
+        }
+        
+        .card-icon {
+            font-size: 3rem;
+            filter: drop-shadow(0 0 10px var(--oro))
+        }
+        
+        .card small {
+            color: var(--vino);
+            letter-spacing: .1em
+        }
+        
+        .card h2 {
+            font-family: 'Brush Script MT', 'Segoe Script', cursive;
+            font-weight: 400;
+            font-size: 2rem;
+            color: var(--vino);
+            margin: 4px 0 12px
+        }
+        
+        .card p,
+        .card li {
+            margin-bottom: 10px;
+            text-align: left
+        }
+        
+        .card ul,
+        .card ol {
+            padding-left: 22px;
+            text-align: left
+        }
+        
+        .card .big {
+            font-size: 1.3rem;
+            font-style: italic;
+            text-align: center
+        }
+        
+        .close {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--oro);
+            background: var(--vino);
+            color: var(--oro2);
+            font-size: 1rem;
+            cursor: pointer
+        }
+        
+        .msg-lock {
+            color: var(--vino);
+            font-style: italic;
+            text-align: center
+        }
+        
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+            transform: translateX(-50%);
+            z-index: 70;
+            max-width: min(92vw, 420px);
+            padding: 10px 18px;
+            border-radius: 24px;
+            background: var(--vino2);
+            color: var(--oro2);
+            border: 1px solid var(--oro);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .6);
+            font-size: .9rem;
+            text-align: center
+        }
+        
+        .toast[hidden] {
+            display: none
+        }
+        
+        .toast.show {
+            animation: toastin .4s ease
+        }
+        
+        @keyframes toastin {
+            from {
+                opacity: 0;
+                transform: translate(-50%, 14px)
+            }
+        }
+        
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation: none!important;
+                transition: none!important
+            }
+        }
+        /* ===== EXTRAS PARA LAS TARJETAS ===== */
+        
+        .card img,
+        .card video {
+            max-width: 100%;
+            display: block;
+            margin: 10px auto;
+            border-radius: 12px
+        }
+        
+        .media {
+            margin: 12px 0
+        }
+        
+        .media img,
+        .media video {
+            width: 100%;
+            border: 2px solid var(--oro);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, .3)
+        }
+        
+        .media figcaption {
+            text-align: center;
+            font-size: .85rem;
+            font-style: italic;
+            color: var(--vino)
+        }
+        
+        .card .galeria {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            margin: 12px 0;
+            padding-bottom: 6px
+        }
+        
+        .card .galeria img {
+            flex: 0 0 85%;
+            width: 85%;
+            margin: 0;
+            scroll-snap-align: center;
+            border: 2px solid var(--oro)
+        }
+        
+        .video-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16/9;
+            margin: 12px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid var(--oro);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, .35)
+        }
+        
+        .video-wrap iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0
+        }
+        /* Enlaces */
+        
+        .links {
+            text-align: center;
+            margin: 10px 0
+        }
+        
+        .card a.enlace {
+            display: inline-block;
+            margin: 6px 4px;
+            padding: 8px 18px;
+            border-radius: 20px;
+            background: var(--vino);
+            color: var(--oro2);
+            text-decoration: none;
+            border: 1px solid var(--oro);
+            transition: .3s
+        }
+        
+        .card a.enlace:hover {
+            box-shadow: 0 0 14px rgba(217, 170, 75, .8);
+            transform: translateY(-2px)
+        }
+        /* Escena oscura (para que luzcan neón y LED) */
+        
+        .escena {
+            background: radial-gradient(circle at 50% 0, #2a0a14, #0d0509);
+            border: 1px solid var(--oro);
+            border-radius: 14px;
+            padding: 22px 16px;
+            margin: 12px 0;
+            color: var(--crema);
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, .6)
+        }
+        
+        .escena p {
+            text-align: center
+        }
+        /* Textos con efectos */
+        
+        .neon {
+            --c: #ff2d6f;
+            font-family: 'Brush Script MT', 'Segoe Script', cursive;
+            font-size: 2rem;
+            text-align: center;
+            color: #fff;
+            text-shadow: 0 0 6px #fff, 0 0 14px var(--c), 0 0 28px var(--c), 0 0 48px var(--c);
+            animation: neonFlicker 3s infinite alternate
+        }
+        
+        @keyframes neonFlicker {
+            0%,
+            18%,
+            22%,
+            25%,
+            53%,
+            57%,
+            100% {
+                opacity: 1
+            }
+            20%,
+            24%,
+            55% {
+                opacity: .55
+            }
+        }
+        
+        .led {
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            letter-spacing: .15em;
+            animation: ledColor 4s linear infinite
+        }
+        
+        @keyframes ledColor {
+            0%,
+            100% {
+                color: #ff5a5a;
+                text-shadow: 0 0 10px #ff5a5a, 0 0 24px #ff5a5a
+            }
+            25% {
+                color: #f3d98a;
+                text-shadow: 0 0 10px #f3d98a, 0 0 24px #f3d98a
+            }
+            50% {
+                color: #7fe0a0;
+                text-shadow: 0 0 10px #7fe0a0, 0 0 24px #7fe0a0
+            }
+            75% {
+                color: #6ab7ff;
+                text-shadow: 0 0 10px #6ab7ff, 0 0 24px #6ab7ff
+            }
+        }
+        
+        .marquesina {
+            overflow: hidden;
+            white-space: nowrap;
+            background: #000;
+            border: 2px solid #333;
+            border-radius: 8px;
+            padding: 8px 0;
+            margin: 12px 0
+        }
+        
+        .marquesina span {
+            display: inline-block;
+            padding-left: 100%;
+            color: #ffb347;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            text-shadow: 0 0 6px #ff8c00;
+            animation: marq 12s linear infinite
+        }
+        
+        @keyframes marq {
+            to {
+                transform: translateX(-100%)
+            }
+        }
+        
+        .typewriter {
+            display: block;
+            margin: 10px auto;
+            max-width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid var(--oro2);
+            font-family: 'Courier New', monospace;
+            text-align: left !important
+        }
+        
+        @keyframes typing {
+            from {
+                width: 0
+            }
+        }
+        
+        @keyframes caret {
+            50% {
+                border-color: transparent
+            }
+        }
+        
+        .brillo {
+            font-weight: bold;
+            text-align: center;
+            background: linear-gradient(90deg, var(--vino) 0%, var(--oro) 25%, #fff3c4 50%, var(--oro) 75%, var(--vino) 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite
+        }
+        
+        @keyframes shine {
+            to {
+                background-position: 200% center
+            }
+        }
+        
+        .flota {
+            animation: flota 3s ease-in-out infinite
+        }
+        
+        @keyframes flota {
+            50% {
+                transform: translateY(-8px)
+            }
+        }
+        
+        .aparece {
+            animation: aparece 1s ease both
+        }
+        
+        @keyframes aparece {
+            from {
+                opacity: 0;
+                transform: translateY(12px)
+            }
+        }
+        
+        .guirnalda {
+            height: 22px;
+            margin: 8px 0;
+            background: radial-gradient(circle, #ff5a5a 0 5px, transparent 6px) 0 8px/60px 22px repeat-x, radial-gradient(circle, var(--oro2) 0 5px, transparent 6px) 15px 12px/60px 22px repeat-x, radial-gradient(circle, #7fe0a0 0 5px, transparent 6px) 30px 8px/60px 22px repeat-x, radial-gradient(circle, #fff 0 5px, transparent 6px) 45px 12px/60px 22px repeat-x;
+            filter: drop-shadow(0 0 5px rgba(255, 230, 150, .9));
+            animation: twinkle 1.6s ease-in-out infinite alternate
+        }
+        /* Reproductor con disco y ecualizador */
+        
+        .reproductor {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 12px 0;
+            padding: 16px;
+            border-radius: 16px;
+            border: 1px solid var(--oro);
+            background: linear-gradient(160deg, #2a0a14, #12060a);
+            color: var(--crema)
+        }
+        
+        .disco {
+            position: relative;
+            flex: 0 0 110px;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: repeating-radial-gradient(circle, #111 0 2px, #1d1d1d 2px 4px);
+            box-shadow: 0 0 0 2px #000, 0 6px 16px rgba(0, 0, 0, .6);
+            animation: girar 6s linear infinite;
+            animation-play-state: paused
+        }
+        
+        .sonando .disco {
+            animation-play-state: running
+        }
+        
+        .disco::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: conic-gradient(transparent 0 20%, rgba(255, 255, 255, .14) 25%, transparent 30% 70%, rgba(255, 255, 255, .14) 75%, transparent 80%)
+        }
+        
+        .disco::after {
+            content: "";
+            position: absolute;
+            inset: 47%;
+            border-radius: 50%;
+            background: #0d0509
+        }
+        
+        .card .disco img {
+            position: absolute;
+            inset: 28%;
+            width: 44%;
+            height: 44%;
+            margin: 0;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #000
+        }
+        
+        @keyframes girar {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+        
+        .rep-info {
+            flex: 1;
+            min-width: 0
+        }
+        
+        .rep-titulo {
+            font-weight: bold;
+            color: var(--oro2)
+        }
+        
+        .rep-artista {
+            font-size: .85rem;
+            opacity: .8
+        }
+        
+        .eq {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 34px;
+            margin: 10px 0
+        }
+        
+        .eq i {
+            flex: 1;
+            max-width: 8px;
+            height: 15%;
+            border-radius: 2px;
+            background: linear-gradient(180deg, var(--oro2), var(--vino));
+            animation: eq 1s ease-in-out infinite;
+            animation-play-state: paused
+        }
+        
+        .eq i:nth-child(2n) {
+            animation-duration: .7s
+        }
+        
+        .eq i:nth-child(3n) {
+            animation-duration: 1.3s;
+            animation-delay: -.4s
+        }
+        
+        .eq i:nth-child(5n) {
+            animation-duration: .85s;
+            animation-delay: -.2s
+        }
+        
+        .sonando .eq i {
+            animation-play-state: running
+        }
+        
+        @keyframes eq {
+            50% {
+                height: 100%
+            }
+        }
+        
+        .rep-btn {
+            background: var(--oro);
+            color: var(--vino2);
+            border: 0;
+            border-radius: 20px;
+            padding: 6px 16px;
+            font: inherit;
+            font-weight: bold;
+            cursor: pointer
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <div class="lights" aria-hidden="true"></div>
+
+    <!-- Controles -->
+    <div class="controls">
+        <button id="btnSnow" aria-pressed="true">❄ Nieve: sí</button>
+        <button id="btnMusic" aria-pressed="false">♪ Música: no</button>
+    </div>
+
+    <main>
+        <p id="previewNote" hidden style="text-align:center;font-size:.8rem;color:#f3d98a;margin-bottom:8px">Vista previa: simulando el 12 de diciembre</p>
+        <header>
+            <div class="deco" aria-hidden="true">🎄 🔔 ⛄ 🎁 🍬 🎄</div>
+            <h1>Nuestro pequeño diciembre mágico</h1>
+            <p class="sub">24 días, 24 pequeñas sorpresas y un poquito de magia cada día.</p>
+
+            <div id="countdown" class="countdown" aria-live="off">
+                <div><b id="cd-d">0</b><span>días</span></div>
+                <div><b id="cd-h">0</b><span>horas</span></div>
+                <div><b id="cd-m">0</b><span>minutos</span></div>
+                <div><b id="cd-s">0</b><span>segundos</span></div>
+            </div>
+            <p id="xmasMsg" class="xmas-msg" hidden>🎄 ¡Feliz Navidad! Hoy la magia es tuya. 🎄</p>
+
+            <div class="progress-wrap">
+                <div class="progress"><i id="bar"></i></div>
+                <small id="progressText">0 de 24 sorpresas</small>
+            </div>
+        </header>
+
+        <section id="grid" class="grid" aria-label="Calendario de adviento"></section>
+    </main>
+
+    <!-- Ventana emergente -->
+    <div id="modal" class="modal" hidden>
+        <div class="card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+            <button class="close" id="mClose" aria-label="Cerrar">✕</button>
+            <div class="card-icon" id="mIcon"></div>
+            <small id="mDay"></small>
+            <h2 id="mTitle"></h2>
+            <div id="mBody"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div aria-hidden="true" style="position:fixed;left:-9999px;top:0;width:200px;height:200px;overflow:hidden">
+        <div id="ytPlayer"></div>
+    </div>
+    <script>
+        /* =========================================================
+                                                                                                                                                                                                           CALENDARIO DE ADVIENTO - script.js
+                                                                                                                                                                                                           Secciones: 1) Ajustes  2) Sorpresas  3) Calendario
+                                                                                                                                                                                                                      4) Contador  5) Nieve  6) Confeti  7) Música
+                                                                                                                                                                                                           ========================================================= */
+        'use strict';
+
+        /* ---------- 1) AJUSTES ---------- */
+        // Para PROBAR antes de diciembre pon true y elige un día (ej. 12 de diciembre).
+        const MODO_PRUEBA = false; // Para probar días futuros pon true (simula FECHA_PRUEBA). Déjalo en false para el regalo.
+        const FECHA_PRUEBA = new Date(new Date().getFullYear(), 11, 12, 10, 0, 0);
+        const STORAGE_KEY = 'adviento-abiertas';
+        const ANIO = 2026;
+
+        const ahora = () => (MODO_PRUEBA ? FECHA_PRUEBA : new Date());
+        const $ = (id) => document.getElementById(id);
+
+        /* ---------- 2) SORPRESAS (edita textos aquí) ---------- */
+
+        /* ---------- HERRAMIENTAS PARA ARMAR LAS TARJETAS ---------- */
+        function imagen(src, pie) {
+            return '<figure class="media"><img src="' + src + '" alt="' + (pie || '') + '" loading="lazy">' + (pie ? '<figcaption>' + pie + '</figcaption>' : '') + '</figure>';
+        }
+
+        function galeria(lista) {
+            return '<div class="galeria">' + lista.map((s) => '<img src="' + s + '" alt="" loading="lazy">').join('') + '</div>';
+        }
+
+        function video(src, portada) { // mp4 con controles
+            return '<figure class="media"><video src="' + src + '" controls playsinline preload="metadata"' + (portada ? ' poster="' + portada + '"' : '') + '></video></figure>';
+        }
+
+        function clip(src) { // mp4 corto que se repite solo y sin sonido (imagen "live", estilo GIF)
+            return '<figure class="media"><video src="' + src + '" autoplay loop muted playsinline></video></figure>';
+        }
+
+        function youtube(id) { // video de YouTube en miniatura dentro de la tarjeta
+            return '<div class="video-wrap"><iframe src="https://www.youtube.com/embed/' + id + '?rel=0&playsinline=1" title="Video" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
+        }
+
+        function enlaces(lista) { // [['Texto', 'https://...'], ...]
+            return '<div class="links">' + lista.map((l) => '<a class="enlace" href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + '</a>').join('') + '</div>';
+        }
+
+        function escena(contenido) {
+            return '<div class="escena">' + contenido + '</div>';
+        }
+
+        function neon(texto, color) {
+            return '<p class="neon"' + (color ? ' style="--c:' + color + '"' : '') + '>' + texto + '</p>';
+        }
+
+        function led(texto) {
+            return '<p class="led">' + texto + '</p>';
+        }
+
+        function marquesina(texto) {
+            return '<div class="marquesina"><span>' + texto + '</span></div>';
+        }
+
+        function maquina(texto) { // texto que se escribe solo (mejor si es corto, máx. ~35 letras)
+            const n = texto.length;
+            return '<p class="typewriter" style="width:' + n + 'ch;animation:typing 3s steps(' + n + ',end) both,caret .8s step-end infinite">' + texto + '</p>';
+        }
+
+        function guirnalda() {
+            return '<div class="guirnalda"></div>';
+        }
+
+        function disco(id, titulo, artista) { // canción de YouTube con disco girando y ecualizador
+            let barras = '';
+            for (let k = 0; k < 16; k++) barras += '<i></i>';
+            return '<div class="reproductor" data-yt="' + id + '"><div class="disco"><img src="https://img.youtube.com/vi/' + id + '/hqdefault.jpg" alt=""></div>' +
+                '<div class="rep-info"><div class="rep-titulo">' + titulo + '</div><div class="rep-artista">' + (artista || '') + '</div>' +
+                '<div class="eq">' + barras + '</div><button class="rep-btn" type="button">▶ Reproducir</button></div>' +
+                '<div class="rep-yt" style="position:fixed;left:-9999px;top:0;width:200px;height:200px"></div></div>';
+        }
+
+        const S = [{
+            i: '🎄',
+            t: 'Bienvenido, diciembre',
+
+            h: '<p class="big">Hoy se enciende la primera luz.</p>' +
+                guirnalda() +
+                escena(
+                    neon('Bienvenido, diciembre') +
+                    maquina('Cada día, una sorpresa...') +
+                    led('✦ MAGIA ✦')
+                ) +
+                '<p>Diciembre llegó con olor a canela, mantas suaves y ganas de querernos más.</p>'
+        }, {
+            i: '✨',
+            t: 'Una frase para empezar',
+            h: '<p class="big">“La magia no se espera: se enciende.”</p>' +
+                disco('LVpSSlmWP84', 'Amor', 'Emmanuel cortez') +
+                enlaces([
+                    ['Ver el video completo', 'https://www.youtube.com/watch?v=LVpSSlmWP84']
+                ])
+
+        }, {
+            i: '🎬',
+            t: 'Película navideña',
+            h: '<p>Hoy toca manta y película. Te propongo <b>Elf</b> (para reír), <b>¿Qué pasó el día de Navidad?</b> (si prefieres algo clásico) o <b>Love Actually</b> (para suspirar).</p><p>Elige una, apaga la luz y deja solo las lucecitas.</p>'
+        }, {
+            i: '🎶',
+            t: 'Una canción de invierno',
+            h: '<p>Hoy escucha <b>“Blue Christmas”</b>, <b>“White Christmas”</b> o <b>“Have Yourself a Merry Little Christmas”</b>.</p><p>Hazlo con los ojos cerrados y piensa en alguien a quien quieres.</p>'
+        }, {
+            i: '💛',
+            t: 'Reto de amabilidad',
+            h: '<p><b>Misión de hoy:</b> haz algo amable por alguien sin que te lo pida.</p><ul><li>Deja una nota bonita.</li><li>Prepara algo rico para alguien.</li><li>Escribe un mensaje a quien hace tiempo no ves.</li></ul>'
+        }, {
+            i: '💌',
+            t: 'Carta sorpresa',
+            h: '<p>Querido tú:</p><p>Esta carta es para recordarte que eres más valioso de lo que crees. Gracias por estar, por los momentos pequeños y por tu forma de hacer más cálido cualquier lugar.</p><p>Con cariño, tu pequeño diciembre.</p>'
+        }, {
+            i: '📸',
+            t: 'Un recuerdo para guardar',
+            h: '<p>Busca una foto de un momento feliz de este año y guárdala en un álbum o imprímela.</p><p>Escríbele detrás la fecha y una frase: <i>“Aquí fui muy feliz”.</i></p>'
+        }, {
+            i: '☕',
+            t: 'Chocolate caliente',
+            h: '<ol><li>Calienta 2 tazas de leche con fuego bajo.</li><li>Añade 60 g de chocolate picado y revuelve hasta que se derrita.</li><li>Agrega 1 cdta de azúcar, una pizca de canela y una gota de vainilla.</li><li>Sirve con malvaviscos o crema batida.</li></ol>'
+        }, {
+            i: '🌟',
+            t: 'Frase motivadora',
+            h: '<p class="big">“Incluso la noche más larga termina con luz.”</p><p>Lo que hoy parece grande se vuelve pequeño paso a paso. Tú puedes con esto.</p>'
+        }, {
+            i: '🕯️',
+            t: 'Decora un rincón',
+            h: '<p><b>Reto:</b> elige un rincón de tu casa (una repisa, una ventana, un escritorio) y conviértelo en un rincón navideño.</p><p>Solo necesitas tres cosas: una luz, algo verde y algo rojo.</p>'
+        }, {
+            i: '⛄',
+            t: 'Cuento breve',
+            h: '<p>Había una vez un muñeco de nieve que soñaba con conocer el calor. Cada noche miraba la ventana de una casa donde ardía una chimenea.</p><p>Una niña salió una mañana y le dejó una bufanda: “Para que lleves el calor contigo”. Desde entonces, el muñeco entendió que el calor no viene del fuego, sino de quien te cuida.</p>'
+        }, {
+            i: '🙏',
+            t: 'Cosas por agradecer',
+            h: '<p>Escribe una lista de 5 cosas por las que estás agradecido hoy:</p><ul><li>Una persona.</li><li>Un lugar.</li><li>Algo que aprendiste.</li><li>Algo rico que comiste.</li><li>Algo de ti mismo.</li></ul>'
+        }, {
+            i: '🎨',
+            t: 'Actividad creativa',
+            h: '<p>Hoy crea algo con tus manos: tarjetas navideñas, copos de papel, un adorno de masa o un dibujo de tu árbol ideal.</p><p>No tiene que ser perfecto, solo hecho con cariño.</p>'
+        }, {
+            i: '❤️',
+            t: 'Sorpresa romántica',
+            h: '<p>Hoy toca una cita en casa: cena sencilla a la luz de las velas, una canción lenta y tres cosas que te encantan de la otra persona, dichas en voz alta.</p>'
+        }, {
+            i: '🎁',
+            t: 'Cupón de abrazo',
+            h: '<p class="big">🧸 CUPÓN VÁLIDO POR 1 ABRAZO LARGO 🧸</p><p>Canjeable en cualquier momento, sin fecha de caducidad. Puedes cambiarlo por un regalo pequeño sorpresa si lo prefieres.</p>'
+        }, {
+            i: '🐉',
+            t: 'Película de fantasía',
+            h: '<p>Para viajar a otro mundo: <b>La princesa prometida</b>, <b>Stardust</b> o <b>El viaje de Chihiro</b>.</p><p>Prepara palomitas y déjate llevar.</p>'
+        }, {
+            i: '🌈',
+            t: 'Para levantar el ánimo',
+            h: '<p class="big">Estás haciéndolo mejor de lo que crees.</p><p>Respira hondo, estira los hombros, toma agua y date permiso para descansar. Los días difíciles también pasan.</p>'
+        }, {
+            i: '🏠',
+            t: 'Actividad en familia',
+            h: '<p>Noche de juegos: elijan un juego de mesa, preparen snacks y pongan una regla: <b>nadie usa el celular</b>.</p><p>Quien pierda prepara el chocolate caliente.</p>'
+        }, {
+            i: '🎧',
+            t: 'Playlist navideña',
+            h: '<ol><li>Last Christmas – Wham!</li><li>All I Want for Christmas Is You – Mariah Carey</li><li>Feliz Navidad – José Feliciano</li><li>Santa Tell Me – Ariana Grande</li><li>It’s Beginning to Look a Lot Like Christmas – Michael Bublé</li><li>Noche de paz</li></ol>'
+        }, {
+            i: '📮',
+            t: 'Carta para el futuro',
+            h: '<p>Escribe una carta para ti dentro de un año. Cuéntale cómo te sientes hoy, qué sueñas y qué esperas.</p><p>Guárdala en un sobre con la fecha: <b>“Abrir el 20 de diciembre del próximo año”</b>.</p>'
+        }, {
+            i: '🌠',
+            t: 'Un deseo especial',
+            h: '<p>Sal a mirar el cielo o asómate a una ventana. Pide un deseo en silencio.</p><p class="big">Los deseos hechos con cariño tienen mucha fuerza.</p>'
+        }, {
+            i: '🕵️',
+            t: 'Misión secreta',
+            h: '<p><b>Misión:</b> sin que nadie se dé cuenta, deja un detalle (una nota, un dulce, una luz encendida) para alguien de casa.</p><p>No reveles quién fue hasta Navidad.</p>'
+        }, {
+            i: '🔔',
+            t: 'Víspera de Navidad',
+            h: '<p>Mañana es Navidad, pero esta noche ya se siente en el aire.</p><p>Gracias por este mes, por cada sonrisa y cada abrazo. Que esta noche tengas el corazón liviano y lleno de luz.</p>'
+        }, {
+            i: '🎅',
+            t: '¡Feliz Navidad!',
+            h: '<p>Querido tú:</p><p>Llegamos al final de este pequeño diciembre mágico. Espero que cada sorpresa te haya recordado que la magia está en los detalles: en una canción, un abrazo, una mesa compartida.</p><p>Te deseo una Navidad llena de paz, risas y amor. Hoy y siempre, eres un regalo.</p><p class="big">✨ Con todo mi cariño ✨</p>'
+        }];
+
+        /* ---------- 3) CALENDARIO ---------- */
+        const ICONOS_PUERTA = ['🎁', '🎄', '✉️', '🍬', '🔔', '🌙']; // uno por diseño t0..t5
+        let abiertas = [];
+        try {
+            abiertas = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+            abiertas = [];
+        }
+        const guardar = () => {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(abiertas));
+            } catch (e) {}
+        };
+
+        /* Las casillas se desbloquean según la fecha real: casilla n = día n de diciembre de ANIO */
+        function medianoche(d) {
+            return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        }
+
+        // Día de diciembre en el que estamos (0 o menos = aún no es diciembre; más de 24 = ya pasó)
+        function diaActual() {
+            return Math.round((medianoche(ahora()) - new Date(ANIO, 11, 1)) / 864e5) + 1;
+        }
+
+        function disponible(n) {
+            return diaActual() >= n;
+        }
+
+        // Primer día del calendario (1 de diciembre)
+        function refInicio() {
+            return new Date(ANIO, 11, 1);
+        }
+
+        function crearPuertas() {
+            const grid = $('grid');
+            grid.innerHTML = '';
+            for (let n = 1; n <= 24; n++) {
+                const b = document.createElement('button');
+                b.className = 'door t' + ((n - 1) % 6);
+                b.dataset.n = n;
+                b.innerHTML = '<div class="inside">' + S[n - 1].i + '</div><div class="face"><em>' + ICONOS_PUERTA[(n - 1) % 6] + '</em><b>' + n + '</b></div>';
+                b.addEventListener('click', () => clicPuerta(n, b));
+                // El aviso aparece cuando el cursor se posa sobre la casilla y se va al salir
+                b.addEventListener('pointerenter', (e) => {
+                    if (e.pointerType === 'mouse' && !disponible(n)) avisar(n);
+                });
+                b.addEventListener('pointerleave', (e) => {
+                    if (e.pointerType === 'mouse') ocultarAviso();
+                });
+                grid.appendChild(b);
+            }
+            actualizarPuertas();
+        }
+
+        function actualizarPuertas() {
+            const hoy = ahora();
+            document.querySelectorAll('.door').forEach((b) => {
+                const n = +b.dataset.n;
+                const ok = disponible(n);
+                b.classList.toggle('locked', !ok);
+                b.classList.toggle('open', abiertas.includes(n));
+                b.classList.toggle('today', ok && diaActual() === n && !abiertas.includes(n));
+                b.setAttribute('aria-label', 'Día ' + n + (ok ? '' : ' (aún cerrado)'));
+            });
+            const total = abiertas.length;
+            $('bar').style.width = (total / 24 * 100) + '%';
+            $('progressText').textContent = total + ' de 24 sorpresas desbloqueadas';
+        }
+
+        function clicPuerta(n, b) {
+            if (!disponible(n)) { // todavía no es la fecha: avisar y no abrir
+                avisar(n);
+                b.classList.remove('shake');
+                void b.offsetWidth;
+                b.classList.add('shake');
+                setTimeout(() => b.classList.remove('shake'), 500);
+                return;
+            }
+            if (!abiertas.includes(n)) {
+                abiertas.push(n);
+                guardar();
+            }
+            b.classList.add('open');
+            const r = b.getBoundingClientRect();
+            chispas(r.left + r.width / 2, r.top + r.height / 2, n === 24 ? 140 : 40);
+            setTimeout(() => {
+                abrirModal(S[n - 1].i, n, S[n - 1].t, S[n - 1].h);
+                actualizarPuertas();
+            }, 550);
+            if (n === 24) setTimeout(confetiDorado, 600);
+        }
+
+        /* Aviso pequeño: "no abras hasta el X de diciembre" */
+        let toastT = null;
+        const puedeHover = window.matchMedia('(hover: hover)').matches; // true en computadora
+        function ocultarAviso() {
+            clearTimeout(toastT);
+            $('toast').hidden = true;
+        }
+
+        function avisar(n) {
+            const t = $('toast'),
+                i = refInicio();
+            const f = new Date(i.getFullYear(), i.getMonth(), i.getDate() + n - 1);
+            t.textContent = '🔒 Todavía no es momento: no abras hasta el ' + f.toLocaleDateString('es', {
+                day: 'numeric',
+                month: 'long'
+            }) + '.';
+            t.hidden = false;
+            t.classList.remove('show');
+            void t.offsetWidth;
+            t.classList.add('show');
+            clearTimeout(toastT);
+            if (!puedeHover) toastT = setTimeout(() => {
+                t.hidden = true;
+            }, 4500); // en computadora se queda mientras el cursor esté encima
+        }
+
+        /* Ventana emergente */
+        let ultimoFoco = null;
+
+        function abrirModal(icono, n, titulo, html) {
+            ultimoFoco = document.activeElement;
+            $('mIcon').textContent = icono;
+            $('mDay').textContent = 'Día ' + n + ' de diciembre';
+            $('mTitle').textContent = titulo;
+            $('mBody').innerHTML = html;
+            $('modal').hidden = false;
+            $('mClose').focus();
+        }
+
+        function cerrarModal() {
+            detenerReproductor(true);
+            $('modal').hidden = true;
+            $('mBody').innerHTML = ''; // detiene videos y reproductores
+            if (ultimoFoco) ultimoFoco.focus();
+        }
+
+        $('mClose').addEventListener('click', cerrarModal);
+        $('modal').addEventListener('click', (e) => {
+            if (e.target === $('modal')) cerrarModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !$('modal').hidden) cerrarModal();
+        });
+
+        /* ---------- 4) CONTADOR ---------- */
+        function tick() {
+            const d = ahora();
+            const y = d.getFullYear();
+            let meta = new Date(y, 11, 25, 0, 0, 0);
+            const esNavidad = d.getMonth() === 11 && d.getDate() === 25;
+            $('xmasMsg').hidden = !esNavidad;
+            $('countdown').hidden = esNavidad;
+            if (d >= new Date(y, 11, 26)) meta = new Date(y + 1, 11, 25, 0, 0, 0); // ya pasó: siguiente año
+            const diff = Math.max(0, meta - d);
+            $('cd-d').textContent = Math.floor(diff / 864e5);
+            $('cd-h').textContent = Math.floor(diff % 864e5 / 36e5);
+            $('cd-m').textContent = Math.floor(diff % 36e5 / 6e4);
+            $('cd-s').textContent = Math.floor(diff % 6e4 / 1e3);
+        }
+        let fechaDia = ahora().getDate();
+        setInterval(() => {
+            if (MODO_PRUEBA) {
+                tick();
+                return;
+            }
+            tick();
+            if (ahora().getDate() !== fechaDia) {
+                fechaDia = ahora().getDate();
+                actualizarPuertas();
+            }
+        }, 1000);
+
+        /* ---------- 5) NIEVE ---------- */
+        const cs = $('snow'),
+            cx = cs.getContext('2d');
+        let nieveOn = true,
+            copos = [];
+
+        function ajustar() {
+            cs.width = innerWidth;
+            cs.height = innerHeight;
+            $('fx').width = innerWidth;
+            $('fx').height = innerHeight;
+        }
+        addEventListener('resize', ajustar);
+        ajustar();
+
+        function crearCopos() {
+            const n = Math.min(110, Math.floor(innerWidth / 10));
+            copos = Array.from({
+                length: n
+            }, () => ({
+                x: Math.random() * innerWidth,
+                y: Math.random() * innerHeight,
+                r: Math.random() * 2.8 + 1,
+                v: Math.random() * .6 + .25,
+                o: Math.random() * Math.PI * 2
+            }));
+        }
+        crearCopos();
+
+        function nevar() {
+            cx.clearRect(0, 0, cs.width, cs.height);
+            if (nieveOn) {
+                cx.fillStyle = 'rgba(255,253,248,.85)';
+                copos.forEach((c) => {
+                    c.y += c.v;
+                    c.o += .01;
+                    c.x += Math.sin(c.o) * .4;
+                    if (c.y > cs.height + 5) {
+                        c.y = -5;
+                        c.x = Math.random() * cs.width;
+                    }
+                    cx.beginPath();
+                    cx.arc(c.x, c.y, c.r, 0, 6.283);
+                    cx.fill();
+                });
+            }
+            requestAnimationFrame(nevar);
+        }
+        nevar();
+        $('btnSnow').addEventListener('click', function() {
+            nieveOn = !nieveOn;
+            this.textContent = '❄ Nieve: ' + (nieveOn ? 'sí' : 'no');
+            this.setAttribute('aria-pressed', nieveOn);
+        });
+
+        /* ---------- 6) CHISPAS Y CONFETI ---------- */
+        const fx = $('fx'),
+            fc = fx.getContext('2d');
+        let parts = [],
+            animando = false;
+
+        function chispas(x, y, cant) {
+            const col = ['#f3d98a', '#d9aa4b', '#fffdf8', '#ff8a8a'];
+            for (let i = 0; i < cant; i++) {
+                const a = Math.random() * 6.283,
+                    v = Math.random() * 5 + 1;
+                parts.push({
+                    x,
+                    y,
+                    vx: Math.cos(a) * v,
+                    vy: Math.sin(a) * v - 1,
+                    g: .08,
+                    life: 60 + Math.random() * 40,
+                    c: col[i % 4],
+                    s: Math.random() * 3 + 1.5,
+                    star: i % 3 === 0
+                });
+            }
+            if (!animando) {
+                animando = true;
+                animar();
+            }
+        }
+
+        function confetiDorado() {
+            for (let k = 0; k < 6; k++) setTimeout(() => chispas(Math.random() * innerWidth, innerHeight * .25, 90), k * 300);
+        }
+
+        function animar() {
+            fc.clearRect(0, 0, fx.width, fx.height);
+            parts = parts.filter((p) => p.life > 0);
+            parts.forEach((p) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.g;
+                p.life--;
+                fc.globalAlpha = Math.min(1, p.life / 30);
+                fc.fillStyle = p.c;
+                if (p.star) {
+                    fc.font = (p.s * 5) + 'px serif';
+                    fc.fillText('✦', p.x, p.y);
+                } else fc.fillRect(p.x, p.y, p.s, p.s * 1.6);
+            });
+            fc.globalAlpha = 1;
+            if (parts.length) requestAnimationFrame(animar);
+            else {
+                animando = false;
+                fc.clearRect(0, 0, fx.width, fx.height);
+            }
+        }
+
+        /* ---------- 7) MÚSICA (canción de YouTube en bucle) ---------- */
+        const YOUTUBE_ID = 'Ooiu16Z0-dY'; // <-- cambia esto por el ID de tu canción
+        const VOLUMEN = 40; // de 0 a 100
+
+        let yt = null,
+            ytListo = false,
+            musicaOn = false;
+
+        // Carga la API de YouTube
+        const ytScript = document.createElement('script');
+        ytScript.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(ytScript);
+
+        window.onYouTubeIframeAPIReady = function() {
+            yt = new YT.Player('ytPlayer', {
+                width: '200',
+                height: '200',
+                videoId: YOUTUBE_ID,
+                playerVars: {
+                    playsinline: 1,
+                    controls: 0,
+                    rel: 0,
+                    loop: 1,
+                    playlist: YOUTUBE_ID // necesario para que el bucle funcione
+                },
+                events: {
+                    onReady: () => {
+                        ytListo = true;
+                        yt.setVolume(VOLUMEN);
+                        if (musicaOn) yt.playVideo();
+                    },
+                    onStateChange: (e) => {
+                        // Si termina, vuelve a empezar (repetición infinita)
+                        if (e.data === YT.PlayerState.ENDED && musicaOn) {
+                            yt.seekTo(0);
+                            yt.playVideo();
+                        }
+                    }
+                }
+            });
+        };
+
+        $('btnMusic').addEventListener('click', function() {
+            musicaOn = !musicaOn;
+            if (ytListo) {
+                if (musicaOn) yt.playVideo();
+                else yt.pauseVideo();
+            }
+            this.textContent = '♪ Música: ' + (musicaOn ? 'sí' : 'no');
+            this.setAttribute('aria-pressed', musicaOn);
+        });
+
+
+        /* Reproductor de canción dentro de la tarjeta */
+        let repYT = null,
+            repActivo = null,
+            fondoPausado = false;
+
+        function detenerReproductor(reanudarFondo) {
+            if (repYT) {
+                try {
+                    repYT.destroy();
+                } catch (e) {}
+                repYT = null;
+            }
+            if (repActivo) repActivo.classList.remove('sonando');
+            repActivo = null;
+            if (reanudarFondo && fondoPausado) {
+                fondoPausado = false;
+                if (musicaOn && ytListo) yt.playVideo();
+            }
+        }
+
+        $('mBody').addEventListener('click', (e) => {
+            const btn = e.target.closest('.rep-btn');
+            if (!btn) return;
+            const rep = btn.closest('.reproductor');
+
+            // Si ya es la canción activa: pausar / reanudar
+            if (rep === repActivo && repYT) {
+                if (rep.classList.contains('sonando')) repYT.pauseVideo();
+                else repYT.playVideo();
+                return;
+            }
+
+            if (typeof YT === 'undefined' || !YT.Player) {
+                btn.textContent = '⚠ Sin conexión';
+                return;
+            }
+            detenerReproductor(false);
+            // Pausa la música de fondo mientras suena la canción de la tarjeta
+            if (musicaOn && ytListo) {
+                yt.pauseVideo();
+                fondoPausado = true;
+            }
+            repActivo = rep;
+            repYT = new YT.Player(rep.querySelector('.rep-yt'), {
+                width: '200',
+                height: '200',
+                videoId: rep.dataset.yt,
+                playerVars: {
+                    playsinline: 1,
+                    controls: 0,
+                    rel: 0
+                },
+                events: {
+                    onReady: (ev) => {
+                        ev.target.setVolume(VOLUMEN);
+                        ev.target.playVideo();
+                    },
+                    onStateChange: (ev) => {
+                        if (ev.data === YT.PlayerState.PLAYING) {
+                            rep.classList.add('sonando');
+                            btn.textContent = '⏸ Pausar';
+                        } else if (ev.data === YT.PlayerState.PAUSED || ev.data === YT.PlayerState.ENDED) {
+                            rep.classList.remove('sonando');
+                            btn.textContent = '▶ Reproducir';
+                        }
+                    },
+                    onError: () => {
+                        rep.classList.remove('sonando');
+                        btn.textContent = '⚠ No disponible';
+                    }
+                }
+            });
+        });
+
+        /* ---------- INICIO ---------- */
+        crearPuertas();
+        tick();
+        $('previewNote').hidden = !MODO_PRUEBA;
+    </script>
+</body>
+
+</html>
