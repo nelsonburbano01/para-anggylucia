@@ -1046,6 +1046,16 @@
         .reproductor.mini .rep-info {
             flex: none
         }
+
+        /* Carrusel de fotos y videos */
+.car-wrap { position: relative; margin: 12px 0 }
+.carrusel { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 6px; -webkit-overflow-scrolling: touch }
+.carrusel .item { flex: 0 0 88%; height: min(58vh, 430px); scroll-snap-align: center; border: 2px solid var(--oro); border-radius: 12px; overflow: hidden; background: #000; box-shadow: 0 6px 16px rgba(0, 0, 0, .3) }
+.carrusel .item img, .carrusel .item video { width: 100%; height: 100%; object-fit: contain; margin: 0; border: 0; border-radius: 0; max-height: none }
+.car-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--oro); background: rgba(74, 13, 26, .75); color: var(--oro2); font-size: 1.4rem; line-height: 1; cursor: pointer }
+.car-btn.prev { left: 6px }
+.car-btn.next { right: 6px }
+
     </style>
 </head>
 
@@ -1215,6 +1225,16 @@
                 '" title="Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
         }
 
+        function carrusel(lista) { // fotos (jpg, png...) y videos (mov, mp4) en un carrusel horizontal
+    const items = lista.map((s) => /\.(mov|mp4|webm)$/i.test(s) ?
+        '<div class="item"><video src="' + s + '" autoplay loop muted playsinline preload="metadata"></video></div>' :
+        '<div class="item"><img src="' + s + '" alt="" loading="lazy"></div>'
+    ).join('');
+    return '<div class="car-wrap"><button type="button" class="car-btn prev" aria-label="Anterior">‹</button>' +
+        '<div class="carrusel">' + items + '</div>' +
+        '<button type="button" class="car-btn next" aria-label="Siguiente">›</button></div>';
+}
+
         const S = [{
             i: '🎄',
             t: 'Bienvenida a diciembre',
@@ -1307,10 +1327,19 @@
                 disco('qEFwBB-6hL8', 'Ya borracho', 'herencia de grandes', true, true)
 
         }, {
-            i: '🙏',
-            t: 'Cosas por agradecer',
-            h: '<p>Escribe una lista de 5 cosas por las que estás agradecido hoy:</p><ul><li>Una persona.</li><li>Un lugar.</li><li>Algo que aprendiste.</li><li>Algo rico que comiste.</li><li>Algo de ti mismo.</li></ul>'
-        }, {
+    i: '👩‍❤️‍💋‍👨',
+    t: 'Algunas fotos de nosotros que me encantan☺️:',
+    h: carrusel([
+            'img/img5.jpg',
+            'img/img6.jpg',
+            'img/img7.mov',
+            'img/img8.jpg',
+            'img/img9.mov',
+            'img/img10.mov',
+            'img/img11.jpg',
+            'img/img12.jpg'
+        ]) +
+        '<p class="big">Tú eres muy especial para mí, disfruto cada momento contigo :)</p>'        }, {
             i: '🎨',
             t: 'Actividad creativa',
             h: '<p>Hoy crea algo con tus manos: tarjetas navideñas, copos de papel, un adorno de masa o un dibujo de tu árbol ideal.</p><p>No tiene que ser perfecto, solo hecho con cariño.</p>'
@@ -1506,6 +1535,16 @@
                     v.controls = true;
                 }); // si el navegador bloquea el autoplay, muestra los controles
             });
+
+                // Carrusel: reproducir solo el video visible
+    const car = $('mBody').querySelector('.carrusel');
+    if (car && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((es) => es.forEach((en) => {
+            if (en.isIntersecting) en.target.play().catch(() => {});
+            else en.target.pause();
+        }), { root: car, threshold: 0.6 });
+        car.querySelectorAll('video').forEach((v) => io.observe(v));
+    }
 
             // Canción con disco o música de fondo que arranca sola
             const auto = $('mBody').querySelector('.reproductor[data-auto] .rep-btn');
@@ -1835,6 +1874,14 @@
             const r = b.getBoundingClientRect();
             chispas(r.left + r.width / 2, r.top + r.height / 2, 60);
         });
+
+/* Flechas del carrusel */
+$('mBody').addEventListener('click', (e) => {
+    const b = e.target.closest('.car-btn');
+    if (!b) return;
+    const c = b.parentElement.querySelector('.carrusel');
+    c.scrollBy({ left: (b.classList.contains('next') ? 1 : -1) * c.clientWidth * 0.88, behavior: 'smooth' });
+});
 
         /* ---------- INICIO ---------- */
         crearPuertas();
