@@ -8,8 +8,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
-
-
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Satisfy&display=swap" rel="stylesheet">
     <style>
         /* ===== VARIABLES DE COLOR (cámbialas aquí) ===== */
         
@@ -1119,6 +1119,105 @@
             margin: 14px 0;
             text-shadow: 0 0 10px rgba(217, 170, 75, .6)
         }
+        /* Día 14: frase y lista con fuentes distintas */
+        
+        .card .frase-propuesta {
+            font-family: 'Dancing Script', 'Segoe Script', 'Brush Script MT', cursive;
+            font-size: 1.6rem;
+            line-height: 1.5;
+            text-align: center;
+            color: var(--vino);
+            margin: 14px 0;
+            text-shadow: 0 0 10px rgba(217, 170, 75, .6)
+        }
+        
+        .card .lista-fuente {
+            list-style: none;
+            padding: 0;
+            margin: 14px 0;
+            font-family: 'Caveat', 'Segoe Print', 'Comic Sans MS', cursive;
+            font-size: 1.35rem;
+            line-height: 1.45
+        }
+        
+        .card .lista-fuente li {
+            position: relative;
+            padding: 10px 14px 10px 40px;
+            margin-bottom: 10px;
+            border-left: 3px solid var(--oro);
+            border-radius: 0 10px 10px 0;
+            background: rgba(217, 170, 75, .12)
+        }
+        
+        .card .lista-fuente li::before {
+            content: "💛";
+            position: absolute;
+            left: 10px;
+            top: 10px;
+            font-size: 1.1rem
+        }
+        /* Día 17: recuadro con emojis flotando */
+        
+        .aventura {
+            position: relative;
+            overflow: hidden;
+            min-height: 240px;
+            margin: 12px 0;
+            padding: 22px 16px;
+            border-radius: 14px;
+            border: 1px solid var(--oro);
+            background: radial-gradient(circle at 50% 0, #2a0a14, #0d0509);
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, .6)
+        }
+        
+        .aventura .fe {
+            position: absolute;
+            top: 105%;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 0;
+            animation: subirEmoji 8s linear infinite
+        }
+        
+        @keyframes subirEmoji {
+            0% {
+                top: 105%;
+                opacity: 0;
+                transform: translateX(0) rotate(0deg)
+            }
+            10% {
+                opacity: .9
+            }
+            50% {
+                transform: translateX(14px) rotate(12deg)
+            }
+            90% {
+                opacity: .9
+            }
+            100% {
+                top: -15%;
+                opacity: 0;
+                transform: translateX(-10px) rotate(-12deg)
+            }
+        }
+        
+        .aventura .texto-aventura {
+            position: relative;
+            z-index: 1;
+            font-family: 'Satisfy', 'Segoe Script', 'Brush Script MT', cursive;
+            font-size: 1.3rem;
+            line-height: 1.7;
+            text-align: center;
+            color: var(--crema);
+            text-shadow: 0 0 10px rgba(243, 217, 138, .55);
+            margin: 0 0 14px
+        }
+        
+        .aventura .texto-aventura.pregunta-final {
+            font-size: 1.6rem;
+            color: var(--oro2);
+            text-shadow: 0 0 14px rgba(243, 217, 138, .9)
+        }
     </style>
 </head>
 
@@ -1174,10 +1273,10 @@
     </div>
     <script>
         /* =========================================================
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   CALENDARIO DE ADVIENTO - script.js
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   Secciones: 1) Ajustes  2) Sorpresas  3) Calendario
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              4) Contador  5) Nieve  6) Confeti  7) Música
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ========================================================= */
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           CALENDARIO DE ADVIENTO - script.js
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           Secciones: 1) Ajustes  2) Sorpresas  3) Calendario
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      4) Contador  5) Nieve  6) Confeti  7) Música
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ========================================================= */
         'use strict';
 
         /* ---------- 1) AJUSTES ---------- */
@@ -1298,6 +1397,15 @@
                 '<button type="button" class="car-btn next" aria-label="Siguiente">›</button></div>';
         }
 
+        function flotantes(lista) { // emojis que suben flotando dentro de un recuadro
+            let h = '';
+            for (let i = 0; i < 14; i++) {
+                h += '<span class="fe" style="left:' + ((i * 7 + 5) % 92) + '%;font-size:' + (1 + (i % 4) * 0.35).toFixed(2) +
+                    'rem;animation-duration:' + (6 + (i % 5) * 1.5) + 's;animation-delay:-' + (i * 0.9).toFixed(1) + 's">' + lista[i % lista.length] + '</span>';
+            }
+            return h;
+        }
+
         const S = [{
             i: '🎄',
             t: 'Bienvenida a diciembre',
@@ -1414,20 +1522,42 @@
                 imagen('img/img13.gif')
         }, {
             i: '❤️',
-            t: 'Sorpresa romántica',
-            h: '<p>Hoy toca una cita en casa: cena sencilla a la luz de las velas, una canción lenta y tres cosas que te encantan de la otra persona, dichas en voz alta.</p>'
+            t: 'Propuesta que tengo',
+            h: '<p class="frase-propuesta">Si todo va bien y sigue de la mejor manera lo de nosotros dos, te quiero proponer lo siguiente para el 2027:</p>' +
+                '<ul class="lista-fuente">' +
+                '<li>Vamos a viajar cuando podamos, conocer pueblitos, viajar a otras ciudades, hacer muchos planes para pasar el tiempo juntos y salir de la rutina.</li>' +
+                '<li>Salgamos, comamos muchooo y disfrutemos el poco tiempo que podamos pasar juntos.</li>' +
+                '<li>Amarnos, apoyarnos el uno al otro en todas las situaciones, querernos, respetarnos y valorarnos siempre.</li>' +
+                '<li>Puede haber discusiones o problemas por algunas cosas, pero en lo posible hablar las cosas, comprendernos y perdonarnos.</li>' +
+                '</ul>'
         }, {
-            i: '🎁',
-            t: 'Cupón de abrazo',
-            h: '<p class="big">🧸 CUPÓN VÁLIDO POR 1 ABRAZO LARGO 🧸</p><p>Canjeable en cualquier momento, sin fecha de caducidad. Puedes cambiarlo por un regalo pequeño sorpresa si lo prefieres.</p>'
+            i: '❤️‍🔥',
+            t: 'Hemos vivido tantos momentos lindos, te quiero mucho amor:',
+            h: carrusel([
+                    'img/img14.jpg',
+                    'img/img15.jpg',
+                    'img/img16.jpg',
+                    'img/img17.jpg',
+                    'img/img18.jpg',
+                    'img/img19.jpg',
+                    'img/img20.jpg'
+                ]) +
+                musicaFondo('JSGEcjJPgTo')
         }, {
-            i: '🐉',
-            t: 'Película de fantasía',
-            h: '<p>Para viajar a otro mundo: <b>La princesa prometida</b>, <b>Stardust</b> o <b>El viaje de Chihiro</b>.</p><p>Prepara palomitas y déjate llevar.</p>'
+            i: '✨',
+            t: 'Te la dedico',
+            h: '<p class="big">Te la dedico 🎶</p>' +
+                imagen('img/img21.jpg') +
+                disco('gbVTMeeg6e8', 'Dire Que Te Amo', 'Los Titanes', true)
         }, {
-            i: '🌈',
-            t: 'Para levantar el ánimo',
-            h: '<p class="big">Estás haciéndolo mejor de lo que crees.</p><p>Respira hondo, estira los hombros, toma agua y date permiso para descansar. Los días difíciles también pasan.</p>'
+            i: '🙈',
+            t: 'Hoy tendremos una aventura',
+            h: '<div class="aventura">' +
+                flotantes(['🙈', '✨', '💫', '❤️', '🌙']) +
+                '<p class="texto-aventura aparece" style="animation-delay:.2s">Amor, hoy quisiera que hagamos algo entre tú y yo. Vamos a hacer algo, no sé tú qué opinas que podemos hacer el día de hoy, vamos a ver qué me propones tú o qué propongo yo para tener una noche especial, pero quiero que hagamos algo.</p>' +
+                '<p class="texto-aventura aparece pregunta-final" style="animation-delay:1.4s">Primero es saber, ¿puedes?</p>' +
+                '</div>' +
+                botonesSiNo('aventura')
         }, {
             i: '🏠',
             t: 'Actividad en familia',
